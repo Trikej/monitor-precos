@@ -1,0 +1,32 @@
+{
+  "_comentario": "Copie para config/watchlist.json e ajuste. Lojas em 'paginas' são lidas pelo JSON-LD público da página do produto.",
+
+  "mercadolivre": {
+    "ativo": true,
+    "_categorias_comentario": "Só categorias FINAIS (sem subcategorias) têm lista de mais vendidos. Confira em https://api.mercadolibre.com/categories/ID (children_categories vazio). O monitor pega os 20 mais vendidos de cada uma.",
+    "_categorias_nomes": "Celulares, Notebooks, Placas de Vídeo, Processadores, HDs e SSDs, Monitores, Tablets, Televisores, Consoles, Fones de Ouvido, Smartwatches, Geladeiras, Máquinas de Lavar",
+    "categorias": ["MLB1055", "MLB1652", "MLB1658", "MLB1693", "MLB430802", "MLB99245", "MLB99889", "MLB1002", "MLB11172", "MLB196208", "MLB135384", "MLB181294", "MLB21168"],
+    "_itens_comentario": "Itens (MLB...) ou produtos de catálogo específicos que você quer observar além dos mais vendidos.",
+    "itens": [],
+    "_apenas_loja_oficial_comentario": "true = só anúncios de lojas oficiais (reduz muito o risco de golpe de seller).",
+    "apenas_loja_oficial": true,
+    "apenas_novo": true
+  },
+
+  "paginas": {
+    "ativo": true,
+    "_comentario": "Uma URL de produto por linha, agrupadas por loja. O nome da loja é só um rótulo.",
+    "lojas": {
+      "magalu": [
+        "https://www.magazineluiza.com.br/COLE-AQUI-A-URL-DO-PRODUTO/p/000000000/xx/xxxx/"
+      ],
+      "kabum": [],
+      "terabyte": [],
+      "pichau": [],
+      "carrefour": [],
+      "motorola": [],
+      "dell": [],
+      "eletroclub": []
+    }
+  }
+}

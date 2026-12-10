@@ -1,0 +1,19 @@
+services:
+  monitor-precos:
+    build: .
+    container_name: monitor-precos
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DB_PATH: /app/data/monitor.db
+    volumes:
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    # O Pi é modesto: limita para não competir com o Home Assistant e o Pi-hole.
+    mem_limit: 192m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

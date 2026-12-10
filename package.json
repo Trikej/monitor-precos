@@ -1,0 +1,19 @@
+{
+  "name": "monitor-precos",
+  "version": "0.1.0",
+  "description": "Monitor de preços anormalmente baixos (erros/bugs de preço) em lojas brasileiras, com alerta no Telegram.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "once": "node src/index.js --once",
+    "test": "node --no-warnings=ExperimentalWarning --test test/*.test.js",
+    "telegram:chatid": "node scripts/telegram-chatid.js",
+    "telegram:teste": "node scripts/telegram-teste.js",
+    "testar-url": "node scripts/testar-url.js"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}
