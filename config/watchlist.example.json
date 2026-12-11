@@ -1,32 +1,64 @@
 {
   "_comentario": "Copie para config/watchlist.json e ajuste. Lojas em 'paginas' são lidas pelo JSON-LD público da página do produto.",
-
   "mercadolivre": {
     "ativo": true,
     "_categorias_comentario": "Só categorias FINAIS (sem subcategorias) têm lista de mais vendidos. Confira em https://api.mercadolibre.com/categories/ID (children_categories vazio). O monitor pega os 20 mais vendidos de cada uma.",
     "_categorias_nomes": "Celulares, Notebooks, Placas de Vídeo, Processadores, HDs e SSDs, Monitores, Tablets, Televisores, Consoles, Fones de Ouvido, Smartwatches, Geladeiras, Máquinas de Lavar",
-    "categorias": ["MLB1055", "MLB1652", "MLB1658", "MLB1693", "MLB430802", "MLB99245", "MLB99889", "MLB1002", "MLB11172", "MLB196208", "MLB135384", "MLB181294", "MLB21168"],
+    "categorias": [
+      "MLB1055",
+      "MLB1652",
+      "MLB1658",
+      "MLB1693",
+      "MLB430802",
+      "MLB99245",
+      "MLB99889",
+      "MLB1002",
+      "MLB11172",
+      "MLB196208",
+      "MLB135384",
+      "MLB181294",
+      "MLB21168"
+    ],
     "_itens_comentario": "Itens (MLB...) ou produtos de catálogo específicos que você quer observar além dos mais vendidos.",
     "itens": [],
     "_apenas_loja_oficial_comentario": "true = só anúncios de lojas oficiais (reduz muito o risco de golpe de seller).",
     "apenas_loja_oficial": true,
     "apenas_novo": true
   },
-
   "paginas": {
     "ativo": true,
-    "_comentario": "Uma URL de produto por linha, agrupadas por loja. O nome da loja é só um rótulo.",
-    "lojas": {
-      "magalu": [
-        "https://www.magazineluiza.com.br/COLE-AQUI-A-URL-DO-PRODUTO/p/000000000/xx/xxxx/"
+    "_comentario": "listagens = páginas de categoria (vários produtos por leitura); lojas = páginas de produto individuais. Magalu, Pichau e Terabyte bloqueiam acesso automatizado; Carrefour e Dell não publicam preço estruturado.",
+    "listagens": {
+      "kabum": [
+        "https://www.kabum.com.br/hardware/placa-de-video-vga",
+        "https://www.kabum.com.br/hardware/ssd-2-5/ssd-pcie-nvme",
+        "https://www.kabum.com.br/hardware/processadores",
+        "https://www.kabum.com.br/computadores/notebooks",
+        "https://www.kabum.com.br/computadores/notebooks/notebook-gamer",
+        "https://www.kabum.com.br/celular-smartphone/smartphones",
+        "https://www.kabum.com.br/tv",
+        "https://www.kabum.com.br/gamer/playstation"
       ],
-      "kabum": [],
-      "terabyte": [],
-      "pichau": [],
-      "carrefour": [],
-      "motorola": [],
-      "dell": [],
-      "eletroclub": []
+      "eletroclub": [
+        "https://www.eletroclub.com.br/refrigeracao",
+        "https://www.eletroclub.com.br/refrigeracao/geladeiras",
+        "https://www.eletroclub.com.br/outlet"
+      ],
+      "motorola": [
+        "https://www.motorola.com.br/ofertas"
+      ]
+    },
+    "lojas": {
+      "kabum": [
+        "https://www.kabum.com.br/produto/1000741/placa-de-video-msi-rtx-5060-shadow-2x-oc-nvidia-geforce-8gb-gddr7-128-bit-912-v537-038",
+        "https://www.kabum.com.br/produto/912220/placa-de-video-gigabyte-rtx-5060-eagle-max-oc-8gb-nvidia-geforce-8gb-gddr7-128bit-triple-fan-ray-tracing-gv-n5060eaglemax-oc-8gd",
+        "https://www.kabum.com.br/produto/1078268/placa-de-video-zotac-gaming-rtx-5060-twin-edge-oc-nvidia-geforce-8gb-gddr7-128-bits-dual-fan-dlss-4-zt-b50600h-10m",
+        "https://www.kabum.com.br/produto/621162/ssd-kingston-nv3-1-tb-m-2-2280-pcie-4-0-x4-nvme-leitura-6000-mb-s-gravacao-4000-mb-s-azul-snv3s-1000g"
+      ],
+      "motorola": [
+        "https://www.motorola.com.br/smartphone-motorola-edge-70-5g-256gb/p",
+        "https://www.motorola.com.br/smartphone-motorola-edge-50/p"
+      ]
     }
   }
 }

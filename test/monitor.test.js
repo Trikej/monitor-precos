@@ -92,3 +92,12 @@ test('watchlist de reconferência só com os suspeitos', () => {
   assert.deepEqual(wl.mercadolivre.categorias, []);
   assert.deepEqual(wl.paginas.lojas, { magalu: ['https://m/p/1'] });
 });
+
+test('reconferência de item vindo de listagem relê a listagem, sem repetir', () => {
+  const wl = watchlistDosSuspeitos({}, [
+    { loja: 'kabum', sku: '1', url: 'https://k/p/1', listagem: 'https://k/cat' },
+    { loja: 'kabum', sku: '2', url: 'https://k/p/2', listagem: 'https://k/cat' },
+  ]);
+  assert.deepEqual(wl.paginas.listagens, { kabum: ['https://k/cat'] });
+  assert.deepEqual(wl.paginas.lojas, {});
+});

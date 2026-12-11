@@ -2,7 +2,7 @@
 
 import { avaliar, deveAlertar } from './detector.js';
 import { formatarAlerta, enviarTelegram } from './telegram.js';
-import { coletarPaginas } from './coletores/paginas.js';
+import { coletarPaginas, coletarListagens } from './coletores/paginas.js';
 
 const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
 const CICLOS_ATE_AVISAR_FALHA = 3;
@@ -63,7 +63,10 @@ export class Monitor {
 
   async *fontes(wl) {
     if (wl.mercadolivre?.ativo && this.ml?.configurado) yield* this.ml.coletar(wl.mercadolivre);
-    if (wl.paginas?.ativo) yield* coletarPaginas(wl.paginas.lojas ?? {}, this.log);
+    if (wl.paginas?.ativo) {
+      if (wl.paginas.listagens) yield* coletarListagens(wl.paginas.listagens, this.log);
+      yield* coletarPaginas(wl.paginas.lojas ?? {}, this.log);
+    }
   }
 
   async rodarFontes(wl, contagem, aReconferir) {
@@ -135,9 +138,17 @@ export class Monitor {
 export function watchlistDosSuspeitos(wl, suspeitos) {
   const ml = suspeitos.filter((o) => o.loja === 'mercadolivre').map((o) => o.sku.replace(/^prod:/, ''));
   const lojas = {};
-  for (const o of suspeitos) if (o.loja !== 'mercadolivre') (lojas[o.loja] ??= []).push(o.url);
+  const listagens = {};
+  for (const o of suspeitos) {
+    if (o.loja === 'mercadolivre') continue;
+    if (o.listagem) {
+      const l = (listagens[o.loja] ??= []);
+      if (!l.includes(o.listagem)) l.push(o.listagem);
+    } else (lojas[o.loja] ??= []).push(o.url);
+  }
+  const temPaginas = Object.keys(lojas).length || Object.keys(listagens).length;
   return {
     mercadolivre: ml.length ? { ...wl.mercadolivre, ativo: true, categorias: [], itens: ml } : { ativo: false },
-    paginas: Object.keys(lojas).length ? { ativo: true, lojas } : { ativo: false },
+    paginas: temPaginas ? { ativo: true, lojas, listagens } : { ativo: false },
   };
 }

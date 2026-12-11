@@ -37,7 +37,17 @@ function numero(v) {
 }
 
 function melhorOferta(offers) {
-  const lista = [...nos(offers)].filter((o) => ehTipo(o, 'offer') || ehTipo(o, 'aggregateoffer') || o.price != null);
+  // Uma AggregateOffer com ofertas dentro é só um resumo: vale a disponibilidade das ofertas individuais.
+  const todas = [];
+  const juntar = (o) => {
+    if (Array.isArray(o)) return o.forEach(juntar);
+    if (!o || typeof o !== 'object') return;
+    todas.push(o);
+    if (o.offers) juntar(o.offers); // ofertas dentro de uma AggregateOffer
+  };
+  juntar(offers);
+  const lista = todas.filter((o) => !(ehTipo(o, 'aggregateoffer') && o.offers) &&
+    (ehTipo(o, 'offer') || ehTipo(o, 'aggregateoffer') || o.price != null));
   let melhor = null;
   for (const o of lista) {
     const preco = numero(o.price ?? o.lowPrice ?? o.priceSpecification?.price);
@@ -59,11 +69,10 @@ export function interpretarPagina(html, url) {
       if (!ehTipo(n, 'product') || !n.offers) continue;
       const oferta = melhorOferta(n.offers);
       if (!oferta) continue;
-      const gtin = n.gtin13 ?? n.gtin ?? n.gtin14 ?? n.gtin12 ?? n.gtin8 ?? null;
       return {
         titulo: n.name ?? null,
         sku: String(n.sku ?? n.productID ?? n.mpn ?? url),
-        gtin: gtin ? String(gtin).replace(/\D/g, '').replace(/^0+/, '') || null : null,
+        gtin: gtinValido(n.gtin13 ?? n.gtin ?? n.gtin14 ?? n.gtin12 ?? n.gtin8),
         ...oferta,
       };
     }
@@ -113,6 +122,19 @@ export async function* coletarPaginas(lojas, log = console) {
   }
 }
 
+// Só aceita GTIN com tamanho e dígito verificador válidos: algumas lojas publicam IDs internos
+// no campo gtin, e isso casaria produtos diferentes na comparação entre lojas.
+export function gtinValido(v) {
+  if (v == null) return null;
+  const d = String(v).replace(/\D/g, '');
+  if (![8, 12, 13, 14].includes(d.length)) return null;
+  const digitos = d.split('').map(Number);
+  const verificador = digitos.pop();
+  const soma = digitos.reverse().reduce((acc, x, i) => acc + x * (i % 2 === 0 ? 3 : 1), 0);
+  if ((10 - (soma % 10)) % 10 !== verificador) return null;
+  return d.replace(/^0+/, '');
+}
+
 function normalizarSku(sku, url) {
   // Se o JSON-LD não tem SKU, usa a URL sem query como identificador estável.
   if (sku === url) {
@@ -120,4 +142,64 @@ function normalizarSku(sku, url) {
     return u.host + u.pathname.replace(/\/$/, '');
   }
   return sku;
+}
+
+/**
+ * Lê todos os produtos com preço de uma página de listagem (categoria ou busca).
+ * Uma requisição cobre dezenas de produtos.
+ */
+export function interpretarListagem(html, urlListagem) {
+  const vistos = new Map();
+  const visitar = (x) => {
+    if (Array.isArray(x)) return x.forEach(visitar);
+    if (!x || typeof x !== 'object') return;
+    if (ehTipo(x, 'product') && x.offers) {
+      const oferta = melhorOferta(x.offers);
+      const urlProduto = x.url ?? (Array.isArray(x.offers) ? null : x.offers?.url) ?? null;
+      const sku = String(x.sku ?? x.productID ?? urlProduto ?? '');
+      if (oferta && sku && !vistos.has(sku)) {
+        vistos.set(sku, {
+          titulo: x.name ?? null,
+          sku,
+          gtin: gtinValido(x.gtin13 ?? x.gtin ?? x.gtin14 ?? x.gtin12 ?? x.gtin8),
+          url: urlProduto ?? urlListagem,
+          ...oferta,
+        });
+      }
+      return;
+    }
+    for (const v of Object.values(x)) if (v && typeof v === 'object') visitar(v);
+  };
+  for (const b of extrairJsonLd(html)) visitar(b);
+  return [...vistos.values()];
+}
+
+export async function* coletarListagens(listagens, log = console) {
+  const bloqueados = new Set();
+  for (const [loja, urls] of Object.entries(listagens)) {
+    for (const url of urls) {
+      if (!/^https?:\/\//.test(url)) continue;
+      const host = new URL(url).host;
+      if (bloqueados.has(host)) continue;
+      try {
+        if (!(await robotsPermite(url))) {
+          yield { loja, url, erro: 'robots.txt não permite' };
+          continue;
+        }
+        const resp = await buscar(url);
+        const itens = interpretarListagem(await resp.text(), url);
+        if (!itens.length) {
+          yield { loja, url, erro: 'listagem sem produtos estruturados (JSON-LD)' };
+          continue;
+        }
+        for (const d of itens) yield { loja, url: d.url, obs: { loja, ...d, listagem: url, freteGratis: null } };
+      } catch (e) {
+        if (e instanceof ErroHttp && (e.status === 403 || e.status === 401)) {
+          bloqueados.add(host);
+          log.warn?.(`[${loja}] ${host} respondeu ${e.status}; pulando as listagens da loja neste ciclo.`);
+        }
+        yield { loja, url, erro: e.message };
+      }
+    }
+  }
 }
