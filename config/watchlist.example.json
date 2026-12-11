@@ -3,7 +3,7 @@
   "mercadolivre": {
     "ativo": true,
     "_categorias_comentario": "Só categorias FINAIS (sem subcategorias) têm lista de mais vendidos. Confira em https://api.mercadolibre.com/categories/ID (children_categories vazio). O monitor pega os 20 mais vendidos de cada uma.",
-    "_categorias_nomes": "Celulares, Notebooks, Placas de Vídeo, Processadores, HDs e SSDs, Monitores, Tablets, Televisores, Consoles, Fones de Ouvido, Smartwatches, Geladeiras, Máquinas de Lavar",
+    "_categorias_nomes": "Celulares, Notebooks, Placas de Vídeo, Processadores, HDs e SSDs, Monitores, Tablets, Televisores, Consoles, Fones de Ouvido, Smartwatches, Geladeiras, Máquinas de Lavar, Bicicletas Convencionais, Bicicletas Elétricas",
     "categorias": [
       "MLB1055",
       "MLB1652",
@@ -17,7 +17,9 @@
       "MLB196208",
       "MLB135384",
       "MLB181294",
-      "MLB21168"
+      "MLB21168",
+      "MLB180269",
+      "MLB122855"
     ],
     "_itens_comentario": "Itens (MLB...) ou produtos de catálogo específicos que você quer observar além dos mais vendidos.",
     "itens": [],
@@ -27,7 +29,7 @@
   },
   "paginas": {
     "ativo": true,
-    "_comentario": "listagens = páginas de categoria (vários produtos por leitura); lojas = páginas de produto individuais. Magalu, Pichau e Terabyte bloqueiam acesso automatizado; Carrefour e Dell não publicam preço estruturado.",
+    "_comentario": "listagens = páginas de categoria (vários produtos por leitura); lojas = páginas de produto individuais. Magalu, Pichau, Terabyte e Centauro bloqueiam acesso automatizado; Carrefour, Dell, Caloi e Amazon não publicam preço estruturado.",
     "listagens": {
       "kabum": [
         "https://www.kabum.com.br/hardware/placa-de-video-vga",
@@ -46,6 +48,12 @@
       ],
       "motorola": [
         "https://www.motorola.com.br/ofertas"
+      ],
+      "decathlon": [
+        "https://www.decathlon.com.br/bicicletas",
+        "https://www.decathlon.com.br/bicicletas?page=2",
+        "https://www.decathlon.com.br/bicicletas?page=3",
+        "https://www.decathlon.com.br/esportes/ciclismo/eletrico"
       ]
     },
     "lojas": {

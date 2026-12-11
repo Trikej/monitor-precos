@@ -21,8 +21,10 @@ Se uma loja passar 3 ciclos sem conseguir ler nenhum preço, você recebe um avi
 | Fonte | Como lê | Observação |
 |---|---|---|
 | Mercado Livre | API oficial: mais vendidos das categorias escolhidas + itens fixos | A busca por termo da API retorna 403 para apps de terceiros, por isso a lista vem dos mais vendidos |
-| Magalu e as outras lojas | Dados estruturados (JSON-LD/schema.org) da página pública de cada produto da sua lista | Respeita o robots.txt, espera ~8 s entre acessos ao mesmo site e para de insistir no ciclo se o site responder 403 |
-| Amazon | Fora por enquanto | A Creators API (sucessora da PA-API) exige 10 vendas qualificadas como afiliado nos últimos 30 dias |
+| KaBuM, Motorola, Eletroclub e Decathlon (bicicletas) | Dados estruturados (JSON-LD/schema.org) de páginas públicas: **listagens** de categoria (vários produtos por leitura) e páginas de produto | Respeita o robots.txt, espera ~8 s entre acessos ao mesmo site e para de insistir no ciclo se o site responder 403 |
+| Magalu, Pichau, Terabyte, Centauro | Fora | Bloqueiam acesso automatizado (HTTP 403) |
+| Carrefour, Dell, Caloi | Fora | Não publicam o preço em formato estruturado |
+| Amazon | Fora por enquanto | Não publica preço estruturado nas páginas, os termos de uso proíbem coleta automatizada, e a Creators API (sucessora da PA-API) exige 10 vendas qualificadas como afiliado nos últimos 30 dias |
 
 O monitor só enxerga os produtos da lista. Ele não varre o catálogo inteiro das lojas.
 
