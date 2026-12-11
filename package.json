@@ -12,7 +12,8 @@
     "test": "node --no-warnings=ExperimentalWarning --test test/*.test.js",
     "telegram:chatid": "node scripts/telegram-chatid.js",
     "telegram:teste": "node scripts/telegram-teste.js",
-    "testar-url": "node scripts/testar-url.js"
+    "testar-url": "node scripts/testar-url.js",
+    "telegram:demo": "node scripts/telegram-demo.js"
   },
   "license": "UNLICENSED",
   "private": true
